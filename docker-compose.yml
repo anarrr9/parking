@@ -1,0 +1,36 @@
+services:
+  db:
+    image: postgres:16
+    # Kimlik məlumatları .env-dəki DB_* dəyişənlərindən götürülür —
+    # backend ilə DB eyni parolu görməlidir. DB_PASSWORD .env-də mütləq olmalıdır.
+    environment:
+      POSTGRES_USER: "${DB_USER:-parking}"
+      POSTGRES_PASSWORD: "${DB_PASSWORD:?DB_PASSWORD .env faylinda qeyd olunmalidir}"
+      POSTGRES_DB: "${DB_NAME:-parking}"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $${POSTGRES_USER} -d $${POSTGRES_DB}"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+    restart: unless-stopped
+  backend:
+    build: ./backend
+    env_file: .env
+    ports:
+      - "8000:8000"
+    depends_on:
+      db:
+        condition: service_healthy
+    restart: unless-stopped
+  frontend:
+    build: ./frontend
+    ports:
+      - "80:80"
+    depends_on:
+      - backend
+    restart: unless-stopped
+
+volumes:
+  pgdata:

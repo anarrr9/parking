@@ -1,0 +1,11 @@
+{
+  "name": "Parking — İdarəetmə və Rezervasiya",
+  "short_name": "Parking",
+  "start_url": ".",
+  "display": "standalone",
+  "background_color": "#e8ebed",
+  "theme_color": "#1f2329",
+  "icons": [
+    { "src": "icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }
+  ]
+}
